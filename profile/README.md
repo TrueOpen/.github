@@ -50,8 +50,8 @@ TrueOpen studies two verification mechanisms with different guarantees. Logprob 
 
 | What | Result | Conditions |
 | --- | --- | --- |
-| One Logprob verification pass | ≈ 1% of the generation's GPU time (Worker/Verifier ≈ 80×–114×) | Qwen3-8B BF16, single RTX 4090, vLLM, input×output length grid; the only exception is 1-token outputs |
-| Three Logprob verifiers together | 1.9%–14.8% of one generation | same benchmark |
+| One Logprob verification replay | 0.85%–8.42% of generation compute time for 1,024–8,192 output tokens | Qwen3-8B on RTX 4090 and Qwen3-32B on H100 NVL; BF16, vLLM 0.29.0, batch 1. Long inputs with short outputs can make verification slower; this is not a total production-cost ratio. |
+| Three Logprob verification replays (separate experiment) | Combined replay compute time is 1.9%–14.8% of one generation | Qwen2.5-7B base, FP16, RTX PRO 6000 Blackwell 96 GB, vLLM 0.20.1, batch 1, fixed 1,000-token output and 50–8,000 input tokens. Not the Qwen3 experiment multiplied by three, and not an end-to-end three-Verifier service measurement. |
 | Logprob verification model identity | Same-model BF16 replays stay in a narrow band across 6000ws / H100 / 4090 / L4; FP8, AWQ and smaller substitutes separate on p99, rank-delta and top-*k* overlap; MoE layer-0 routing reaches TPR 1.000 with zero false passes at threshold 0.060 | Qwen3-32B, Qwen3-8B, Qwen3.6-35B-A3B |
 | Cryptographic verification on Llama-2-70B | Seal 163 boundaries + prove 5 chunks: 1,259 s; proof 4.34 MiB; verify 46 s with no access to weights | 256-thread CPU server, 2 TB RAM, context 8, 3 sampled chunks + 2 anchors |
 | Cryptographic verification: sampled vs. full proof | s = 5: 22% of full proving time, 6.8% of proof size, 9.6% of verification time | TinyLlama-1.1B, 47 chunks, host CPU |
