@@ -85,7 +85,7 @@ Users can fund escrow transparently or, in the proposed private mode, with a zer
 
 TrueOpen is in active research, protocol design, and development.
 
-The paper describes the design. Check the applicable version and deployed service for current features.
+The paper describes the design. The TEE-isolated Gateway, shielded payments and post-settlement credential purging are design features. Do not assume that the current network or hosted services provide them. Check the applicable version and deployed service for current features.
 
 ## Build with us
 
